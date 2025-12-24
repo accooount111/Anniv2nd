@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Abril+Fatface&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Romantic Pink Palette */
+  --background: 340 100% 97%;   /* Very light pink */
+  --foreground: 345 40% 20%;    /* Dark wine red for text */
+  
+  --primary: 345 80% 65%;       /* Vibrant pink */
+  --primary-foreground: 0 0% 100%;
+  
+  --secondary: 340 60% 92%;     /* Softer pink for cards */
+  --secondary-foreground: 345 40% 30%;
+  
+  --muted: 340 30% 95%;
+  --muted-foreground: 345 20% 50%;
+  
+  --accent: 330 80% 85%;        /* Accent pink */
+  --accent-foreground: 345 60% 25%;
+  
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 98%;
+
+  --border: 345 30% 90%;
+  --input: 345 30% 90%;
+  --ring: 345 80% 65%;
+  
+  --radius: 0.75rem;
+
+  /* Fonts */
+  --font-display: 'Abril Fatface', serif;
+  --font-body: 'EB Garamond', serif;
+  --font-hand: 'EB Garamond', serif;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/20 selection:text-primary-foreground;
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    letter-spacing: 0.2px;
+    background-image: 
+      radial-gradient(at 100% 0%, hsla(330, 80%, 90%, 0.5) 0px, transparent 50%),
+      radial-gradient(at 0% 100%, hsla(350, 80%, 92%, 0.5) 0px, transparent 50%);
+    background-attachment: fixed;
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    @apply font-light text-foreground/90;
+    font-size: 2.5rem;
+    letter-spacing: 0.05em;
+    font-weight: 400;
+    line-height: 1.1;
+  }
+
+  h2 {
+    font-family: var(--font-display);
+    @apply font-light text-foreground/90;
+    font-size: 1.8rem;
+    letter-spacing: 0.04em;
+    font-weight: 400;
+    line-height: 1.2;
+  }
+
+  h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply font-light text-foreground/90;
+    letter-spacing: 0.03em;
+    font-weight: 500;
+  }
+
+  h3 { font-size: 1.4rem; }
+  h4 { font-size: 1.2rem; }
+  h5 { font-size: 1.05rem; }
+  h6 { font-size: 0.95rem; }
+}
+
+.book-shadow {
+  box-shadow: 
+    0 20px 30px -10px rgba(0, 0, 0, 0.1),
+    0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.paper-texture {
+  background-color: #fffbf0;
+  background-image: url("https://www.transparenttextures.com/patterns/cream-paper.png");
+}
+
+/* Custom scrollbar for admin panel */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-primary/20 rounded-full hover:bg-primary/40 transition-colors;
+}
